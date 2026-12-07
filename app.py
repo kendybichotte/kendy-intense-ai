@@ -1,4 +1,4 @@
-
+import os
 import gradio as gr
 from pathlib import Path
 from uuid import uuid4
@@ -1151,6 +1151,8 @@ with gr.Blocks(title=NOM_APPLICATION) as application:
 if __name__ == "__main__":
 
     application.launch(
-        theme=THEME,
-        css=CSS
-    )
+    theme=THEME,
+    css=CSS,
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 7860))
+)
